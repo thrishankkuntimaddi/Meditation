@@ -1,7 +1,7 @@
 {
   "name": "meditation",
   "private": true,
-  "version": "2.1.1",
+  "version": "2.2.0",
   "type": "module",
   "homepage": "https://thrishankkuntimaddi.github.io/Meditation/",
   "scripts": {
@@ -13,6 +13,8 @@
     "android:sync": "npm run build:native && cap sync android",
     "android:open": "cap open android",
     "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "android:aab": "npm run android:sync && cd android && ./gradlew bundleRelease",
+    "android:release-apk": "npm run android:sync && cd android && ./gradlew assembleRelease",
     "desktop:build": "tauri build",
     "tauri": "tauri"
   },

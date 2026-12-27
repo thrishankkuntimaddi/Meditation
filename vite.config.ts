@@ -48,6 +48,10 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           importScripts: ['sw-reminders.js'],
+          // The legal pages are standalone documents: never answer them with the app shell,
+          // and match their precached copies even with the in-app ?embedded&theme= params.
+          navigateFallbackDenylist: [/\/(privacy|terms|delete-account)\.html/],
+          ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^embedded$/, /^theme$/],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
           maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           runtimeCaching: [

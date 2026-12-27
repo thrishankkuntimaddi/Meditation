@@ -9,13 +9,15 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 
 // ─── Screen header ────────────────────────────────────────────────────────────
 
-export const ScreenHeader: React.FC<{ eyebrow: string; title: string; action?: React.ReactNode }> = ({
+export const ScreenHeader: React.FC<{ eyebrow: React.ReactNode; title: string; action?: React.ReactNode }> = ({
   eyebrow, title, action,
 }) => (
   <header className="screen-top px-6 pb-6 flex items-end justify-between gap-4">
     <div className="min-w-0">
-      <p className="text-[11px] font-medium uppercase tracking-eyebrow text-faint">{eyebrow}</p>
-      <h1 className="mt-1.5 text-[28px] leading-tight font-light text-ink2 truncate">{title}</h1>
+      {typeof eyebrow === 'string'
+        ? <p className="text-[11px] font-medium uppercase tracking-eyebrow text-faint">{eyebrow}</p>
+        : eyebrow}
+      <h1 className={cx('text-[28px] leading-tight font-light text-ink2 truncate', typeof eyebrow === 'string' ? 'mt-1.5' : 'mt-3')}>{title}</h1>
     </div>
     {action}
   </header>

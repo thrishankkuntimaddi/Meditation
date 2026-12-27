@@ -15,6 +15,8 @@ import type { ReminderKind } from './types';
 import BottomNav from './components/BottomNav';
 import UpdateBanner from './components/UpdateBanner';
 import RemoteFocusOverlay from './components/RemoteFocusOverlay';
+import Onboarding from './components/Onboarding';
+import { needsOnboarding } from './lib/onboarding';
 import HomeScreen from './screens/HomeScreen';
 import EditorScreen from './screens/EditorScreen';
 import SessionScreen from './screens/SessionScreen';
@@ -28,6 +30,7 @@ const AppInner: React.FC = () => {
   const { updateAvailable, updateApp } = usePWAUpdate();
   const remoteFocus = useListenerFocus();
   const [homeKey, setHomeKey] = useState(0);
+  const [onboarding, setOnboarding] = useState(needsOnboarding);
   const settings = useSettings();
   const inSession = screen === 'session' && session.preset !== null;
 
@@ -120,6 +123,7 @@ const AppInner: React.FC = () => {
       <BottomNav current={screen} onChange={navigate} />
 
       {remoteFocus && <RemoteFocusOverlay focus={remoteFocus} />}
+      {onboarding && <Onboarding onDone={() => setOnboarding(false)} />}
     </div>
   );
 };

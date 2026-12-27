@@ -13,6 +13,7 @@ import FocusSection from '../components/settings/FocusSection';
 import RemindersSection from '../components/settings/RemindersSection';
 import AutostartRow from '../components/settings/AutostartRow';
 import DownloadRow from '../components/settings/DownloadRow';
+import AboutSection from '../components/settings/AboutSection';
 import {
   Button, Card, Field, Icon, Row, RowGroup, ScreenHeader, SectionLabel, Segmented, Stepper, Toggle,
 } from '../components/ui';
@@ -75,6 +76,11 @@ const AuthForm: React.FC = () => {
       <Button id="auth-submit-btn" type="submit" variant="primary" size="lg" block disabled={loading || !email || !password}>
         {loading ? 'Please wait…' : mode === 'signin' ? 'SIGN IN' : 'CREATE ACCOUNT'}
       </Button>
+      {mode === 'signup' && (
+        <p className="text-xs text-faint text-center leading-relaxed">
+          By creating an account you agree to the Terms of Service and Privacy Policy (Profile → About).
+        </p>
+      )}
       {mode === 'signin' && (
         <button type="button" onClick={forgot} className="self-center text-xs text-muted hover:text-ink2">
           Forgot password?
@@ -202,8 +208,8 @@ const ProfileScreen: React.FC = () => {
 
         <DataSection />
 
-        {/* App */}
-        <section>
+        {/* App (install / download / update — nothing to show inside the Android app) */}
+        {platform !== 'android' && <section>
           <SectionLabel>App</SectionLabel>
           <RowGroup>
             {platform === 'desktop' && <AutostartRow />}
@@ -223,13 +229,14 @@ const ProfileScreen: React.FC = () => {
                 onClick={updateAvailable ? updateApp : undefined}
                 right={updateAvailable ? <span className="w-2 h-2 rounded-full bg-ok" /> : undefined} />
             )}
-            <Row icon="info" title="Meditation" subtitle={`Version ${__APP_VERSION__} · ${platform === 'web' ? 'Web' : platform === 'desktop' ? 'Desktop' : 'Android'}`} />
           </RowGroup>
-        </section>
+        </section>}
 
         {user && (
           <Button id="signout-btn" variant="ghost" icon="logOut" block onClick={() => signOutUser()}>Sign out</Button>
         )}
+
+        <AboutSection />
       </div>
     </div>
   );

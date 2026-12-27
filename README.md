@@ -1,5 +1,7 @@
 # Meditation
 
+*Powered by Poelys* · [Privacy Policy](https://thrishankkuntimaddi.github.io/Meditation/privacy.html) · [Terms](https://thrishankkuntimaddi.github.io/Meditation/terms.html) · Support: poelysproducts@gmail.com
+
 A calm, distraction-free meditation and breathing app — on the web, Android and desktop — that keeps your practice in sync across devices and **silences every other device while you meditate**.
 
 **Web app:** https://thrishankkuntimaddi.github.io/Meditation/
@@ -20,6 +22,10 @@ A calm, distraction-free meditation and breathing app — on the web, Android an
 - A daily meditation reminder and a separate breathing break, each with its own time and days.
 - Three styles to suit the person: **Gentle**, **Encouraging** or **Disciplined**. Each reminder carries one short line, and it adapts: "Day 5" on a streak, or a no-guilt welcome back after a few days away.
 - Minimal by design: silent by default, at most one of each per day, skipped if you've already practised, and never sent while you're meditating on any device.
+
+**Getting started**
+- No account needed: everything works offline on the device. Signing in is only for sync.
+- A short first-run welcome explains the app and offers one daily meditation reminder at the time you pick.
 
 **Journey**
 - Streak, weekly and all-time minutes, a 7-day chart, and history grouped by day (including which device you used).
@@ -64,7 +70,7 @@ Download from [Releases](https://github.com/thrishankkuntimaddi/Meditation/relea
 | Windows | `Meditation-Windows-Setup.exe` | ~3 MB |
 | Linux | `Meditation-Linux.AppImage` | — |
 
-The apps aren't sold through an app store, so your system shows a one-time warning on first install. The release notes explain how to get past it on each platform.
+The desktop apps and the sideload APK aren't distributed through an app store, so your system shows a one-time warning on first install. The release notes explain how to get past it on each platform. For Google Play, see [`store/PLAY_STORE.md`](store/PLAY_STORE.md).
 
 ## Development
 
@@ -82,7 +88,10 @@ npm run desktop:build  # desktop app for this computer (needs Rust) → src-taur
 npm run android:sync   # build the web bundle and copy it into android/
 npm run android:open   # open in Android Studio (needs the Android SDK + JDK 21)
 npm run android:apk    # build a debug APK locally
+npm run android:aab    # signed Google Play bundle (source ~/Poelys-keys/meditation-upload.env first)
 ```
+
+**Google Play:** listing text, Data safety answers, graphics and upload steps are in [`store/PLAY_STORE.md`](store/PLAY_STORE.md). The privacy policy, terms and account-deletion pages live in `public/` and are published with the web app.
 
 **Release signing (Android):** every release must be signed with the same key, or phones refuse to update. The CI reads it from four repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Keep the keystore file backed up somewhere safe.
 

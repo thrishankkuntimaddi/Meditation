@@ -9,6 +9,7 @@ import {
 } from '../utils/breathingExercises';
 import PresetIcon from '../components/PresetIcon';
 import SetupCard from '../components/SetupCard';
+import BrandMark from '../components/BrandMark';
 import { Button, Card, Icon, ScreenHeader, SectionLabel, Segmented, type IconName } from '../components/ui';
 
 interface Props {
@@ -61,7 +62,7 @@ const HomeScreen: React.FC<Props> = ({ onStartSession, onGoEditor }) => {
 
   return (
     <div className="flex flex-col min-h-full" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 168px)' }}>
-      <ScreenHeader eyebrow="Meditation" title={firstName ? `${greeting}, ${firstName}` : greeting} />
+      <ScreenHeader eyebrow={<BrandMark />} title={firstName ? `${greeting}, ${firstName}` : greeting} />
 
       <div className="flex gap-2.5 px-6 mb-7">
         <Stat icon="meditate" value={String(sessions.length)} label="Sessions" />

@@ -39,7 +39,7 @@ const BottomNav: React.FC<Props> = ({ current, onChange }) => (
             >
               <Icon name={icon} size={22} strokeWidth={active ? 1.8 : 1.6} />
             </span>
-            <span className={`text-[11px] tracking-[0.02em] ${active ? 'font-semibold' : 'font-normal'}`}>{label}</span>
+            <span className={`text-xs tracking-[0.02em] ${active ? 'font-semibold' : 'font-normal'}`}>{label}</span>
           </button>
         );
       })}
